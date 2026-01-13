@@ -1,0 +1,30 @@
+diff --git a/x.c b/x.c
+--- a/x.c
++++ b/x.c
+@@ -55,5 +55,6 @@
+ static void clipcopy(const Arg *);
+ static void clippaste(const Arg *);
++static void fullscreen(const Arg *);
+ static void numlock(const Arg *);
+ static void selpaste(const Arg *);
+ static void zoom(const Arg *);
+@@ -327,3 +328,19 @@
++static void
++fullscreen(const Arg *arg)
++{
++	XEvent event = {0};
++
++	event.xclient.type = ClientMessage;
++	event.xclient.window = xw.win;
++	event.xclient.message_type = XInternAtom(xw.dpy, "_NET_WM_STATE", False);
++	event.xclient.format = 32;
++	event.xclient.data.l[0] = 2; /* _NET_WM_STATE_TOGGLE */
++	event.xclient.data.l[1] = XInternAtom(xw.dpy, "_NET_WM_STATE_FULLSCREEN", False);
++	event.xclient.data.l[3] = 1; /* application */
++	XSendEvent(xw.dpy, DefaultRootWindow(xw.dpy), False,
++			SubstructureNotifyMask | SubstructureRedirectMask, &event);
++}
++
+ void
+ ttysend(const Arg *arg)
+ {

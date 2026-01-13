@@ -1,0 +1,24 @@
+[submodule ".config/dwm/dwm"]
+	path = .config/dwm/dwm
+	url = https://git.suckless.org/dwm
+	tag = 6.8
+[submodule ".config/tmux/tpm"]
+	path = .config/tmux/tpm
+	url = https://github.com/tmux-plugins/tpm.git
+	tag = v3.1.0
+[submodule ".config/vim/vim"]
+	path = .config/vim/vim
+	url = https://github.com/vim/vim.git
+	tag = v9.2.1552
+[submodule ".config/nvim/nvim"]
+	path = .config/nvim/nvim
+	url = https://github.com/neovim/neovim.git
+	tag = v0.13.0
+[submodule ".config/tmux/tmux"]
+	path = .config/tmux/tmux
+	url = https://github.com/tmux/tmux.git
+	tag = 3.8a
+[submodule ".config/st/st"]
+	path = .config/st/st
+	url = https://git.suckless.org/st
+	tag = 0.9.3

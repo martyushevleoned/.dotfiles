@@ -1,0 +1,13 @@
+/AGENTS.md
+.config/nvim/lazy-lock.json
+
+/.local/**
+!/.local/Makefile
+!/.local/src/
+!/.local/src/**
+!/.local/share/
+!/.local/share/fonts/
+!/.local/share/fonts/JetBrainsMonoNLNerdFont.ttf
+!/.local/share/fonts/JetBrainsMonoNerdFont-Regular.ttf
+!/.local/share/fonts/JetBrainsMonoNerdFontMono-Regular.ttf
+!/.local/share/fonts/OFL.txt

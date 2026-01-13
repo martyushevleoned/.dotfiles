@@ -1,0 +1,20 @@
+diff --git a/x.c b/x.c
+--- a/x.c
++++ b/x.c
+@@ -1908,3 +1908,16 @@ kpress(XEvent *ev)
+ 		len = XLookupString(e, buf, sizeof buf, &ksym, NULL);
+ 	}
++	/* Ctrl on Russian ЙЦУКЕН: map the contiguous X11 Cyrillic keysyms
++	 * (юабцдефгхийклмнопярстужвьызшэщчъ and uppercase) to US keys. */
++	if ((e->state & ControlMask) && ksym >= XK_Cyrillic_yu &&
++	    ksym <= XK_Cyrillic_HARDSIGN) {
++		static const char us[] = ".f,wltau[bqrkvyjgzhcne;dmspi'ox]";
++		KeySym key = us[(ksym - XK_Cyrillic_yu) % 32];
++
++		if ((key >= XK_a && key <= XK_z) || key == XK_bracketleft || key == XK_bracketright) {
++			ksym = (e->state & ShiftMask) && key >= XK_a ? key - XK_a + XK_A : key;
++			buf[0] = key & 0x1f;
++			len = 1;
++		}
++	}
+ 	/* 1. shortcuts */

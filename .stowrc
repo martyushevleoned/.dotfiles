@@ -1,0 +1,8 @@
+--ignore=Makefile
+--ignore=README.md
+--ignore=\.git
+--ignore=\.gitignore
+--ignore=\.local/Makefile
+--ignore=\.local/README.md
+--ignore=\.local/src
+--ignore=\.stowrc

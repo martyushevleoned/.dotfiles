@@ -1,0 +1,6 @@
+[submodule ".config/dwm/dwm"]
+	path = .config/dwm/dwm
+	url = https://git.suckless.org/dwm
+[submodule ".config/tmux/tpm"]
+	path = .config/tmux/tpm
+	url = https://github.com/tmux-plugins/tpm.git

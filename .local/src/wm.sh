@@ -2,7 +2,8 @@
 
 dwm()
 {
-    make setup build run -C $HOME/.config/dwm
+    make all -C $HOME/.config/dwm
+    startx $HOME/.local/bin/dwm
 }
 
 gnome()

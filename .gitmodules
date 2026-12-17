@@ -4,3 +4,12 @@
 [submodule ".config/tmux/tpm"]
 	path = .config/tmux/tpm
 	url = https://github.com/tmux-plugins/tpm.git
+[submodule ".config/vim/vim"]
+	path = .config/vim/vim
+	url = https://github.com/vim/vim.git
+[submodule ".config/nvim/nvim"]
+	path = .config/nvim/nvim
+	url = https://github.com/neovim/neovim.git
+[submodule ".config/tmux/tmux"]
+	path = .config/tmux/tmux
+	url = https://github.com/tmux/tmux.git

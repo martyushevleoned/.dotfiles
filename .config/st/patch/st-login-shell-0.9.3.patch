@@ -1,0 +1,12 @@
+--- a/st.c
++++ b/st.c
+@@ -683,7 +683,7 @@
+ 	} else if (utmp) {
+ 		prog = utmp;
+ 		arg = NULL;
+ 	} else {
+ 		prog = sh;
+-		arg = NULL;
++		arg = "-l";
+ 	}
+ 	DEFAULT(args, ((char *[]) {prog, arg, NULL}));

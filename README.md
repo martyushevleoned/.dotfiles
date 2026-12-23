@@ -38,6 +38,21 @@ make apply         # применить конфигурацию и перечи
 
 ### [Helix](.config/helix/)
 
+Helix собирается из Git-подмодуля через Cargo. `shell.nix` предоставляет
+Rust, Cargo и Git. Для отдельной сборки из корня репозитория:
+
+```sh
+git submodule update --init .config/helix/helix
+make -C .config/helix PREFIX="$PWD/.local"
+make apply
+hx --health
+```
+
+`hx` и `helix` — символические ссылки на одну сборку. Бинарник и грамматики
+Tree-sitter хранятся в `.config/helix/target/` вне подмодуля, а темы, запросы
+и учебник подключены ссылками. Список грамматик задан в
+[`languages.toml`](.config/helix/languages.toml).
+
 В [`config.toml`](.config/helix/config.toml) выбраны тема OneDark,
 автодополнение и панель буферов, которая появляется при открытии нескольких файлов.
 

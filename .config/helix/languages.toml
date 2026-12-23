@@ -1,0 +1,5 @@
+use-grammars = { only = [
+    "c", "cpp", "bash", "python", "make", "cmake", "lua", "rust", "nix",
+    "toml", "json", "yaml", "ini", "markdown", "markdown_inline",
+    "diff", "gitcommit", "git-config", "git-rebase", "gitignore", "regex", "comment",
+] }

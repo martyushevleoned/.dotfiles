@@ -2,6 +2,7 @@ CFLAGS += -std=c11 -pedantic -Wall -Wextra
 CXXFLAGS += -std=c++11 -pedantic -Wall -Wextra
 
 .PHONY: all clean
+.NOTPARALLEL: all clean
 
 all: \
 	$(patsubst src/%.c, bin/%, $(wildcard src/*.c)) \

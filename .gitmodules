@@ -22,3 +22,8 @@
 	path = .config/st/st
 	url = https://git.suckless.org/st
 	tag = 0.9.3
+[submodule ".config/pi/pi"]
+	path = .config/pi/pi
+	url = https://github.com/earendil-works/pi.git
+	tag = v1.11.0
+	shallow = true

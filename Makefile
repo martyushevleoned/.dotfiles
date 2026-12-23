@@ -1,19 +1,22 @@
-.PHONY: all internal 3party apply clean
+.PHONY: all clean internal 3party apply
 .NOTPARALLEL: all
 
-all: internal 3party apply
+all: clean internal 3party apply
+
+clean:
+	@git submodule update --init --recursive --checkout --force
+	@git submodule foreach --recursive 'git clean -fdx'
+
+internal:
+	$(MAKE) -C .local
+
+3party: $(patsubst .config/%/Makefile,.local/bin/%,$(wildcard .config/*/Makefile))
+
+.local/bin/%: | clean
+	$(MAKE) -C ".config/$*" PREFIX="$(CURDIR)/.local"
 
 apply:
 	stow . -t $(HOME)
 	@if tmux info >/dev/null 2>&1; \
 		then tmux source-file $(HOME)/.tmux.conf; \
 	fi
-
-3party:
-	@git submodule update --init
-	@set -e; $(foreach util_dir,$(dir $(wildcard .config/*/Makefile)),\
-		$(MAKE) -C "$(util_dir)" PREFIX="$(CURDIR)/.local";)
-
-internal:
-	$(MAKE) -C .local clean
-	$(MAKE) -C .local

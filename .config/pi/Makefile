@@ -1,0 +1,28 @@
+PLATFORM = $(shell node -p "process.platform + '-' + process.arch")
+REVISION = $(shell awk -F'"' '/"revision"/ {print $$4}' pi/nix/model-catalog.json)
+
+.PHONY: all build install
+.DELETE_ON_ERROR:
+
+all:
+ifneq ($(shell command -v nix-shell),)
+	nix-shell --run '$(MAKE) build && $(MAKE) install'
+else
+	$(MAKE) build
+	$(MAKE) install
+endif
+
+models.json:
+	curl -fsSL "https://pi.dev/api/models/revisions/$(REVISION)?types=chat,image,classifier" -o $@
+	echo "$(REVISION:sha256-%=%)  $@" | sha256sum -c -
+
+build: models.json
+	cd pi && npm ci --ignore-scripts
+	cd pi && node packages/ai/scripts/hydrate-model-catalog.ts ../models.json
+	cd pi && bash scripts/build-binaries.sh --skip-install --offline-model-data \
+		--platform "$(PLATFORM)" --out "$(CURDIR)/binaries"
+
+install:
+	mkdir -p "$(PREFIX)/lib" "$(PREFIX)/bin"
+	ln -srfT "binaries/$(PLATFORM)" "$(PREFIX)/lib/pi"
+	ln -sfn ../lib/pi/pi "$(PREFIX)/bin/pi"

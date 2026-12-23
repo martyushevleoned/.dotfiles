@@ -1,5 +1,6 @@
 /AGENTS.md
-.config/nvim/lazy-lock.json
+/.config/nvim/lazy-lock.json
+/.config/pi/binaries/
 
 /.local/**
 !/.local/Makefile

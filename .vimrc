@@ -11,13 +11,6 @@ if filereadable(s:plug_dir . '/plug.vim')
     execute 'source ' . fnameescape(s:plug_dir . '/plug.vim')
     call plug#begin('~/.vim/plugged')
 
-    " Строка состояния и панель буферов
-    Plug 'vim-airline/vim-airline'
-        let g:airline_theme = 'onedark'
-        let g:airline_powerline_fonts = 1
-        let g:airline#extensions#tabline#enabled = 1
-        let g:airline#extensions#tabline#buffer_nr_show = 1
-
     " Дерево файлов проекта
     Plug 'preservim/nerdtree'
         let g:NERDTreeShowHidden = 1
@@ -96,25 +89,40 @@ if filereadable(s:plug_dir . '/plug.vim')
     " Команды Vim в русской раскладке
     Plug 'powerman/vim-plugin-ruscmd'
 
-    " Терминал в текущем окне
+    " Терминал: на месте текущего буфера, рядом — с деревом проекта
     Plug '~/.config/vim/vim-inplace-terminal'
 
     " Цветовая схема One Dark
     Plug 'joshdick/onedark.vim'
         set termguicolors
 
-    " Иконки файлов в NERDTree и Airline
-    Plug 'ryanoasis/vim-devicons'
-        let g:WebDevIconsUnicodeDecorateFolderNodes = 1
-        let g:DevIconsEnableFoldersOpenClose = 1
-        let g:WebDevIconsUnicodeDecorateFolderNodesDefaultSymbol = "\uf07b"
-        let g:DevIconsDefaultFolderOpenSymbol = "\uf07c"
-
     call plug#end()
     silent! colorscheme onedark
 endif
 
+" --- Строка вкладок: список буферов, как bufferline в Neovim ---
+" Каждый буфер — номер и имя; текущий выделен, изменённые — со знаком «+».
+" Терминал — обычный буфер, показывается здесь же.
+function! BufferlineTabline() abort
+    let cur = bufnr('%')
+    let line = ''
+    for b in getbufinfo({'buflisted': 1})
+        let name = empty(b.name) ? '[No Name]' : fnamemodify(b.name, ':t')
+        let modified = b.changed && getbufvar(b.bufnr, '&buftype') !=# 'terminal'
+        let line .= (b.bufnr ==# cur ? '%#TabLineSel#' : '%#TabLine#')
+        let line .= b.bufnr . ' ' . name . (modified ? '+' : '') . '%#TabLine#   '
+    endfor
+    return line
+endfunction
+set showtabline=2
+set tabline=%!BufferlineTabline()
+" F1-F9 — переход к буферу с таким номером (как дефолт bufferline)
+for i in range(1, 9)
+    execute 'nnoremap <silent> <F' . i . '> :buffer ' . i . '<CR>'
+endfor
+
 " --- Опции ---
+let mapleader = '\'
 set number clipboard=unnamedplus
 set mouse=a
 if !empty($TMUX)
@@ -128,10 +136,17 @@ set wildmenu wildmode=longest:full,full
 set autocomplete autocompletedelay=120
 set complete=.,w,b completeopt=menuone,noinsert,noselect
 
-" --- Терминал и буферы ---
+" --- Терминал ---
+" (плагин vim-inplace-terminal): если текущий буфер — файл, терминал
+" открывается в его месте; если — дерево проекта, в отдельном окне внизу.
+" В обоих случаях терминальный буфер виден в строке вкладок и закрывается
+" :bd как любой другой.
+nnoremap <silent> <leader>t :call inplace#term()<CR>
+" Выход из режима терминала — в нормальный
 tnoremap <C-]> <C-\><C-n>
 tnoremap <leader>l <C-\><C-n>
-nnoremap <leader>c :%bd!<CR>
+" Закрыть текущий буфер (терминальный — вместе с процессом)
+nnoremap <silent> <leader>c :bd!<CR>
 
 " --- Git ---
 nnoremap <leader>ga :!git commit -a --amend --no-edit<CR>

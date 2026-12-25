@@ -26,6 +26,4 @@ install:
 	mkdir -p "$(PREFIX)/lib" "$(PREFIX)/bin"
 	rm -rf "$(PREFIX)/lib/pi"
 	cp -a "binaries/$(PLATFORM)" "$(PREFIX)/lib/pi"
-	rm -f "$(PREFIX)/bin/pi"
-	@printf '#!/bin/sh\nexec "$$(dirname "$$0")/../lib/pi/pi" "$$@"\n' > "$(PREFIX)/bin/pi"
-	chmod +x "$(PREFIX)/bin/pi"
+	install -m 0755 bin/pi "$(PREFIX)/bin/pi"

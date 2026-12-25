@@ -37,3 +37,8 @@
 	url = https://github.com/junegunn/fzf.git
 	tag = v0.76.0
 	shallow = true
+[submodule ".config/fish/fish"]
+	path = .config/fish/fish
+	url = https://github.com/fish-shell/fish-shell.git
+	tag = 4.7.1
+	shallow = true

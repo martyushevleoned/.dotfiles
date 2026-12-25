@@ -2,7 +2,7 @@ static char *font = "JetBrainsMono Nerd Font Mono:pixelsize=14:antialias=true";
 static int borderpx = 0;
 static float cwscale = 1.0;
 static float chscale = 1.0;
-static char *shell = "/bin/bash";
+static char *shell = "/home/leoned/.local/bin/fish";
 
 /* One Dark */
 static const char *colorname[] = {

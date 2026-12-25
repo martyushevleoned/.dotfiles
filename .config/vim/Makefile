@@ -21,6 +21,14 @@ build:
 
 install:
 	$(MAKE) -C vim install
+	# vim install ставит алиасы симликами на vim — заменяем их hardlink'ами:
+	# .local/bin/ не должен зависеть от ссылок на другие каталоги.
+	@cd "$(PREFIX)/bin" && vimid=$$(stat -c %i vim) && \
+	for name in evim eview ex gvim gview gvimdiff rgvim rgview rvim rview vimdiff view; do \
+		[ -e "$$name" ] || continue; \
+		[ "$$(stat -c %i "$$name")" = "$$vimid" ] && continue; \
+		rm -f "$$name" && ln vim "$$name"; \
+	done
 
 lsp:
 	mkdir -p "$(HOME)/.vim"

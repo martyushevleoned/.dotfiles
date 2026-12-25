@@ -1,6 +1,4 @@
 /AGENTS.md
-/.config/helix/target/
-/.config/helix/runtime
 /.config/nvim/lazy-lock.json
 /.config/pi/binaries/
 

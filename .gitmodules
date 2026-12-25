@@ -27,8 +27,3 @@
 	url = https://github.com/earendil-works/pi.git
 	tag = v1.11.0
 	shallow = true
-[submodule ".config/helix/helix"]
-	path = .config/helix/helix
-	url = https://github.com/helix-editor/helix.git
-	tag = 25.07.1
-	shallow = true

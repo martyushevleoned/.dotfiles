@@ -27,3 +27,13 @@
 	url = https://github.com/earendil-works/pi.git
 	tag = v1.11.0
 	shallow = true
+[submodule ".config/rg/rg"]
+	path = .config/rg/rg
+	url = https://github.com/BurntSushi/ripgrep.git
+	tag = 15.2.0
+	shallow = true
+[submodule ".config/fzf/fzf"]
+	path = .config/fzf/fzf
+	url = https://github.com/junegunn/fzf.git
+	tag = v0.76.0
+	shallow = true

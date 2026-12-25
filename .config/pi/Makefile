@@ -27,8 +27,5 @@ install:
 	rm -rf "$(PREFIX)/lib/pi"
 	cp -a "binaries/$(PLATFORM)" "$(PREFIX)/lib/pi"
 	rm -f "$(PREFIX)/bin/pi"
-	# Бинарник ищет ресурсы (темы, wasm, native) по каталогу исполняемого
-	# файла, поэтому он должен жить в .local/lib/pi, а не в .local/bin —
-	# wrapper запускает его по относительному пути от самого скрипта.
 	@printf '#!/bin/sh\nexec "$$(dirname "$$0")/../lib/pi/pi" "$$@"\n' > "$(PREFIX)/bin/pi"
 	chmod +x "$(PREFIX)/bin/pi"
